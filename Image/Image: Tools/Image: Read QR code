@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+# Source the script '.common-functions.sh'.
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+ROOT_DIR=$(grep --only-matching "^.*scripts[^/]*" <<<"$SCRIPT_DIR")
+source "$ROOT_DIR/.common-functions.sh"
+
+_main() {
+    local input_files=""
+
+    # Execute initial checks.
+    _check_dependencies "zbarimg"
+    _check_dependencies_clipboard ""
+    _display_wait_box
+    input_files=$(_get_files "par_type=file; par_skip_extension='bak|pdf|svg'")
+
+    if (($(_get_items_count "$input_files") > 1)); then
+        _echo_error "Please select only one image to read a QR code."
+        _display_result_box ""
+        return 1
+    fi
+    
+    local input_file="$input_files"
+    local qr_data=""
+    
+    qr_data=$(zbarimg -q --raw "$input_file" 2>/dev/null)
+    
+    if [[ -z "$qr_data" ]]; then
+        _echo_error "No QR code found or could not be read."
+        _display_result_box ""
+        return 1
+    fi
+    
+    _set_clipboard_data "$qr_data"
+    
+    _echo_info "QR Code Data (copied to clipboard):"
+    _echo_info "$qr_data"
+    
+    _display_result_box ""
+}
+
+_main "$@"

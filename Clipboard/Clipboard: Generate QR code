@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+# Source the script '.common-functions.sh'.
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+ROOT_DIR=$(grep --only-matching "^.*scripts[^/]*" <<<"$SCRIPT_DIR")
+source "$ROOT_DIR/.common-functions.sh"
+
+_main() {
+    local output_dir=""
+    local output_file=""
+    local std_output=""
+    local clipboard_data=""
+
+    # Execute initial checks.
+    _check_dependencies_clipboard "qrencode"
+    _display_wait_box
+    output_dir=$(_get_output_dir "par_use_same_dir=true")
+
+    clipboard_data=$(_get_clipboard_data)
+    
+    if [[ -z "$clipboard_data" ]]; then
+        _echo_error "Clipboard is empty."
+        _display_result_box "$output_dir"
+        return 1
+    fi
+    
+    local data_length=${#clipboard_data}
+    if (( data_length > 2900 )); then
+        _echo_error "Clipboard content is too large for QR Code generation (max ~2.9KB)."
+        _display_result_box "$output_dir"
+        return 1
+    fi
+
+    # Generate a safe filename using a timestamp
+    local timestamp
+    timestamp=$(date +"%Y%m%d_%H%M%S")
+    output_file="$output_dir/Clipboard_$timestamp (QR).png"
+
+    # Run the main process.
+    std_output=$(printf "%s" "$clipboard_data" | qrencode -o "$output_file" 2>&1)
+    _check_output "$?" "$std_output" "" "$output_file"
+    
+    _display_result_box "$output_dir"
+}
+
+_main "$@"
