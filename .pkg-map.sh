@@ -957,6 +957,30 @@ declare -A PKG_MAP=(
         xbps:   tmux
         brew:   tmux
     "
+    ["qrencode"]="
+        termux: qrencode
+        apt:    qrencode
+        dnf:    qrencode
+        pacman: qrencode
+        nix:    qrencode
+        zypper: qrencode
+        guix:   qrencode
+        xbps:   qrencode
+        brew:   qrencode
+    "
+
+    ["zbarimg"]="
+        termux: zbar
+        apt:    zbar-tools
+        dnf:    zbar
+        pacman: zbar
+        nix:    zbar
+        zypper: zbar
+        guix:   zbar
+        xbps:   zbar
+        brew:   zbar
+    "
+
 )
 
 # Description:
