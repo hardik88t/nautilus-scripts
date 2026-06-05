@@ -38,8 +38,8 @@ _main_task() {
     local output_txt=""
     local std_output=""
 
-    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension_new='png'; par_suffix='(palette)'")
-    output_txt=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension_new='txt'; par_suffix='(palette)'")
+    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension='png'; par_suffix='(palette)'")
+    output_txt=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension='txt'; par_suffix='(palette)'")
 
     std_output=$(_cmd_magick_convert "$input_file" -colors 5 -unique-colors "$output_file" 2>&1)
     if [[ $? -ne 0 ]]; then

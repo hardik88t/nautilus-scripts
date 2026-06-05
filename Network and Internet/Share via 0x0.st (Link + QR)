@@ -48,8 +48,8 @@ _main_task() {
         return 1
     fi
 
-    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension_new='link.txt'")
-    output_file_qr=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension_new='png'; par_suffix='(QR)'")
+    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension='link.txt'")
+    output_file_qr=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension='png'; par_suffix='(QR)'")
 
     local link=""
     link=$(curl -s -F "file=@$input_file" https://0x0.st 2>&1)

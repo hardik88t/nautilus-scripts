@@ -26,7 +26,7 @@ _main_task() {
     local output_file=""
     local std_output=""
 
-    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension_new='opus'; par_suffix='(Voice Efficiency)'")
+    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension='opus'; par_suffix='(Voice Efficiency)'")
 
     # Run the main process.
     # Compress to Opus at 64k (Excellent for voice/podcasts/extreme space saving)

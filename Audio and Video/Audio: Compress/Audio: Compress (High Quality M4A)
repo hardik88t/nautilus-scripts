@@ -26,7 +26,7 @@ _main_task() {
     local output_file=""
     local std_output=""
 
-    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension_new='m4a'; par_suffix='(High Quality)'")
+    output_file=$(_get_output_filename "$input_file" "$output_dir" "par_extension_opt=replace; par_extension='m4a'; par_suffix='(High Quality)'")
 
     # Run the main process.
     # Compress to AAC inside M4A container (~192k)
